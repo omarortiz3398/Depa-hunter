@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏠 depa-hunter · {{fecha}}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #f5f5f5; color: #1a1a1a; }
+  .container { max-width: 680px; margin: 0 auto; background: #fff; }
+
+  /* ── Header ── */
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 32px 28px; color: #fff; }
+  .header h1 { font-size: 24px; font-weight: 700; }
+  .header p  { font-size: 14px; opacity: 0.7; margin-top: 6px; }
+
+  /* ── Stats bar ── */
+  .stats { display: flex; background: #0f3460; padding: 16px 28px; gap: 24px; }
+  .stat  { color: #fff; text-align: center; flex: 1; }
+  .stat .val { font-size: 20px; font-weight: 700; }
+  .stat .lbl { font-size: 11px; opacity: 0.6; text-transform: uppercase; margin-top: 2px; }
+
+  /* ── Sección ── */
+  .section-title { padding: 24px 28px 8px; font-size: 13px; font-weight: 600;
+                   text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
+
+  /* ── Tarjeta depa ── */
+  .depa { margin: 0 16px 16px; border-radius: 12px; overflow: hidden;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #eee; }
+  .depa-rank { display: inline-flex; align-items: center; justify-content: center;
+               width: 28px; height: 28px; border-radius: 50%;
+               background: #1a1a2e; color: #fff; font-size: 12px; font-weight: 700; }
+
+  .depa-header { display: flex; align-items: center; gap: 12px;
+                 padding: 14px 16px; background: #fafafa; border-bottom: 1px solid #eee; }
+  .depa-portal { font-size: 11px; background: #e8f0fe; color: #1a56db;
+                 padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .depa-score  { margin-left: auto; font-size: 13px; font-weight: 700; color: #16a34a; }
+
+  .depa-fotos { display: flex; gap: 4px; padding: 8px; background: #f9f9f9;
+                overflow: hidden; height: 140px; }
+  .depa-fotos img { flex: 1; object-fit: cover; border-radius: 6px; min-width: 0; }
+
+  .depa-body { padding: 16px; }
+  .depa-titulo { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .depa-precio { font-size: 22px; font-weight: 800; color: #1a1a2e; margin-bottom: 10px; }
+  .depa-precio span { font-size: 13px; font-weight: 400; color: #888; }
+
+  .depa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { background: #f3f4f6; padding: 4px 10px; border-radius: 999px;
+          font-size: 12px; color: #444; }
+
+  .depa-zona { font-size: 13px; color: #555; background: #f0fdf4;
+               border-left: 3px solid #16a34a; padding: 8px 12px;
+               border-radius: 0 6px 6px 0; margin-bottom: 12px; line-height: 1.5; }
+
+  .depa-cta { display: block; text-align: center; background: #1a1a2e; color: #fff;
+              text-decoration: none; padding: 10px; border-radius: 8px;
+              font-size: 14px; font-weight: 600; }
+
+  /* ── Footer ── */
+  .footer { padding: 24px 28px; text-align: center; font-size: 12px; color: #aaa;
+            border-top: 1px solid #eee; background: #fafafa; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🏠 depa-hunter</h1>
+    <p>Reporte del {{fecha}} · {{total_nuevos}} anuncios analizados</p>
+    <p style="margin-top:10px; opacity:0.9; font-size:13px;">
+      📍 <strong>{{zonas}}</strong> &nbsp;·&nbsp; 💰 Máx <strong>{{precio_max_fmt}}</strong> MXN/mes
+    </p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="val">{{precio_promedio}}</div>
+      <div class="lbl">Precio promedio</div>
+    </div>
+    <div class="stat">
+      <div class="val">{{precio_min}}</div>
+      <div class="lbl">Más barato</div>
+    </div>
+    <div class="stat">
+      <div class="val">{{precio_max}}</div>
+      <div class="lbl">Más caro</div>
+    </div>
+    <div class="stat">
+      <div class="val">{{total_nuevos}}</div>
+      <div class="lbl">Nuevos hoy</div>
+    </div>
+  </div>
+
+  <!-- Top depas -->
+  <div class="section-title">🏆 Top {{top_n}} del día</div>
+
+  {{depas_html}}
+
+  <!-- Footer -->
+  <div class="footer">
+    Generado por depa-hunter · {{fecha}}<br>
+    Portales: Homie.mx · Inmuebles24
+  </div>
+
+</div>
+</body>
+</html>

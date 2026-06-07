@@ -1,0 +1,51 @@
+# ──────────────────────────────────────────
+#  depa-hunter · config.example.yaml
+#  Copy this file to config.yaml and fill in your values.
+#  config.yaml is gitignored — your secrets stay local.
+# ──────────────────────────────────────────
+
+# ── Zonas y presupuesto ───────────────────
+# Alcaldías o colonias de CDMX, exactamente en español.
+# También puedes dejarlas vacías y escribirlas al correr el script.
+#
+# Alcaldías disponibles:
+#   Álvaro Obregón, Azcapotzalco, Benito Juárez, Coyoacán,
+#   Cuajimalpa de Morelos, Cuauhtémoc, Gustavo A. Madero,
+#   Iztacalco, Iztapalapa, La Magdalena Contreras,
+#   Miguel Hidalgo, Milpa Alta, Tláhuac, Tlalpan,
+#   Venustiano Carranza, Xochimilco
+#
+location:
+  zonas: []
+  precio_min: 0        # MXN/mes
+  precio_max: 16000    # MXN/mes
+  recamaras_min: 1
+
+# ── Reporte ───────────────────────────────
+report:
+  top_n: 10            # Cuántos depas mostrar en el reporte
+
+# ── Scrapers habilitados ──────────────────
+scrapers:
+  - homie
+  # - inmuebles24
+
+# ── Ranking IA ────────────────────────────
+# Get your Gemini API key at: https://aistudio.google.com/app/apikey
+ai:
+  model: gemini-2.5-flash
+  api_key: "YOUR_GEMINI_API_KEY_HERE"
+  costo_limite_usd: 5.0
+
+# ── Telegram ─────────────────────────────
+# 1. Talk to @BotFather on Telegram → /newbot → copy the token
+# 2. Send a message to your bot, then visit:
+#    https://api.telegram.org/bot<TOKEN>/getUpdates
+#    to find your chat_id
+telegram:
+  token: "YOUR_TELEGRAM_BOT_TOKEN_HERE"
+  chat_id: "YOUR_TELEGRAM_CHAT_ID_HERE"
+
+# ── Base de datos ─────────────────────────
+database:
+  path: "data/depas.db"
